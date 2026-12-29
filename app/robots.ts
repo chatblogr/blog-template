@@ -1,10 +1,10 @@
 import { MetadataRoute } from 'next';
-import { getBlog } from '@/lib/utils';
+import { getSettings } from '@/lib/utils';
 
 export const dynamic = "force-dynamic";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const blog = await getBlog();
+  const blog = await getSettings();
   const baseUrl = blog.customDomain;
 
   return {
@@ -12,6 +12,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: baseUrl ? `${baseUrl}/sitemap.xml` : undefined,
   };
 }

@@ -11,6 +11,8 @@ export function PostPage({
   blogDescription,
   content,
   description,
+  author,
+  coverImage,
   title,
   createdAt,
   backHref = "/",
@@ -19,6 +21,8 @@ export function PostPage({
   blogDescription?: string;
   content: string;
   description?: string;
+  author?: string;
+  coverImage?: string;
   title: string;
   createdAt?: number | string | { _seconds: number; _nanoseconds: number };
   backHref?: string;
@@ -38,7 +42,7 @@ export function PostPage({
         </Link>
       </div>
       <div className="mx-auto w-full max-w-3xl">
-        <PostContent content={content} title={title} description={description} createdAt={createdAt} />
+        <PostContent author={author} coverImage={coverImage} content={content} title={title} description={description} createdAt={createdAt} />
         {postId && <CommentsSection postId={postId} />}
       </div>
     </Layout>

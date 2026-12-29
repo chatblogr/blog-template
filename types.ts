@@ -51,6 +51,9 @@ export type Blog = {
 }
 
 export type BlogPost = {
+  author?: string;
+  coverImage?: string;
+  createdTime?: number;
   chatId: string;
   title: string;
   description: string;

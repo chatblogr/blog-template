@@ -26,7 +26,8 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-toastify": "^10.0.5",
-    "uuid": "^10.0.0"
+    "uuid": "^10.0.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

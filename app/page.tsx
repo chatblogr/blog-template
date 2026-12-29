@@ -29,11 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
             description,
             url: customDomain,
             type: "article",
-            images: `${customDomain}/images/facebook.png`,
+            images: `${customDomain || ""}/images/facebook.png`,
           },
           twitter: {
             card: "summary",
-            images: `${customDomain}/images/twitter.png`,
+            images: `${customDomain || ""}/images/twitter.png`,
           },
         }
       : {};

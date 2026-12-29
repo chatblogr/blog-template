@@ -1,12 +1,9 @@
 const pat = process.env.CHATBLOGR_PAT;
 
-if (!pat) {
-  console.error("CHATBLOGR_PAT is not set");
-  process.exit(1);
-}
-
 async function getBlog() {
-  const res = await fetch("https://chatblogr.com/api/bypass/blog", {
+  if (!pat) return {};
+  const origin = process.env.BYPASS_API_BASE_URL || "https://chatblogr.com";
+  const res = await fetch(origin + "/api/bypass/blog?settings=1", {
     headers: {
       Authorization: `Bearer ${pat}`,
     },
