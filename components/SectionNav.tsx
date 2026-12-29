@@ -22,7 +22,7 @@ export function SectionNav() {
     <nav className="flex shrink-0 items-center rounded-full bg-[#efe6d8] p-1">
       {NAV_LINKS.map((link) => {
         const active =
-          link.href === "/" ? pathname === "/" : pathname === link.href;
+          link.href === "/" ? (pathname === "/" || pathname === "/recent") : pathname === link.href;
         return (
           <Link
             key={link.href}

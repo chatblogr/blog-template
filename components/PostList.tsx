@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SectionNav } from "@/components/SectionNav";
 import { BlogPost } from "@/types";
 
 function toDate(value?: number) {
@@ -33,7 +32,7 @@ function excerpt(description?: string) {
 
 export function PostList({ posts }: { posts: BlogPost[] }) {
   return (
-    <ol className="border-t border-[#e6dfd2]">
+    <ol>
       {posts.map((post) => {
         const date = toDate(post.updatedTime);
         const summary = excerpt(post.description);
@@ -72,15 +71,12 @@ export function PostIndex({
   posts: BlogPost[];
 }) {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 pb-12 pt-10 sm:pt-12">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-10">
-        <h1 className="text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
-          {title}
-        </h1>
-        <SectionNav />
-      </div>
+    <div className="mx-auto w-full max-w-3xl px-6 pb-12">
+      <h1 className={title === "Recents" ? "sr-only" : "pt-8 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl"}>
+        {title}
+      </h1>
       {posts.length === 0 ? (
-        <p className="text-lg text-stone-500">No posts yet.</p>
+        <p className="pt-8 text-lg text-stone-500">No posts yet.</p>
       ) : (
         <PostList posts={posts} />
       )}
