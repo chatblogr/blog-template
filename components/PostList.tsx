@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { FileText } from "lucide-react";
 import Link from "next/link";
 import { BlogPost } from "@/types";
 
@@ -38,23 +40,35 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
         const summary = excerpt(post.description);
         return (
           <li key={post.slug} className="border-b border-[#e6dfd2]">
-            <Link href={`/${post.slug}`} className="group block py-8">
-              {date && (
-                <time
-                  dateTime={date.toISOString()}
-                  className="text-sm font-medium uppercase tracking-[0.16em] text-stone-400"
-                >
-                  {formatDate(post.updatedTime)}
-                </time>
-              )}
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-stone-950 transition-colors group-hover:text-indigo-700 sm:text-3xl">
-                {post.title}
-              </h2>
-              {summary && (
-                <p className="mt-3 line-clamp-2 max-w-2xl text-lg leading-relaxed text-stone-600">
-                  {summary}
-                </p>
-              )}
+            <Link href={`/${post.slug}`} className="group flex items-start gap-4 py-6 sm:gap-6 sm:py-8">
+              <div
+                aria-hidden="true"
+                className="relative mt-1 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#efe6d8] text-stone-400 sm:h-32 sm:w-44"
+              >
+                {post.coverImage ? (
+                  <Image src={post.coverImage} alt="" fill unoptimized className="object-cover" />
+                ) : (
+                  <FileText className="size-7 sm:size-10" strokeWidth={1.25} />
+                )}
+              </div>
+              <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                {date && (
+                  <time
+                    dateTime={date.toISOString()}
+                    className="text-sm font-medium uppercase tracking-[0.16em] text-stone-400"
+                  >
+                    {formatDate(post.updatedTime)}
+                  </time>
+                )}
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-stone-950 transition-colors group-hover:text-indigo-700 sm:text-3xl">
+                  {post.title}
+                </h2>
+                {summary && (
+                  <p className="mt-3 line-clamp-2 max-w-2xl text-base sm:text-lg leading-relaxed text-stone-600">
+                    {summary}
+                  </p>
+                )}
+              </div>
             </Link>
           </li>
         );
