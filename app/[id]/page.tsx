@@ -11,11 +11,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const { customDomain } = await getSettings();
   const { title, description, author, coverImage } = post;
-  const url = customDomain ? customDomain + "/" + id : undefined;
-  const image = (fallback: string) => {
-    if (coverImage?.startsWith("/")) return (customDomain || "") + coverImage;
-    return coverImage || (customDomain || "") + fallback;
-  };
+  const base = customDomain?.replace(/\/+$/, "") ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
+  const url = base ? `${base}/${id}/` : undefined;
+  const cover = coverImage?.startsWith("/") ? base + coverImage : coverImage;
   return {
     title, description,
     authors: author ? [{ name: author }] : undefined,
@@ -24,9 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title, description, url, type: "article",
       publishedTime: new Date(post.createdTime!).toISOString(),
       modifiedTime: new Date(post.updatedTime!).toISOString(),
-      images: image("/images/facebook.png"),
+      images: cover || base + "/images/facebook.png",
     },
-    twitter: { card: "summary", title, description, images: image("/images/twitter.png") },
+    twitter: {
+      card: cover ? "summary_large_image" : "summary",
+      title, description,
+      images: cover || base + "/images/twitter.png",
+    },
   };
 }
 
