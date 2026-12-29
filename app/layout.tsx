@@ -3,7 +3,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { Theme } from "@radix-ui/themes";
 import Script from "next/script";
 import { Inter } from "next/font/google";
-import { getBlog } from "@/lib/utils";
+import { getSettings } from "@/lib/utils";
 import { Metadata, ResolvingMetadata } from "next";
 import { RecaptchaScript } from "@/components/RecaptchaScript";
 
@@ -18,7 +18,7 @@ const inter = Inter({
 export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const { adsenseId } = await getBlog();
+  const { adsenseId } = await getSettings();
   
   return {
     other: adsenseId ? {
@@ -32,7 +32,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { analyticsId, adsenseId } = await getBlog();
+  const { analyticsId, adsenseId } = await getSettings();
   
   return (
     <html lang="en">

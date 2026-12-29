@@ -15,14 +15,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = blog.customDomain;
     
     // Get all unique URLs (including redirects)
-    const posts: MetadataRoute.Sitemap = blog.posts.flatMap((post: { slug: string; redirects?: string[]; lastModified?: string }) => {
+    const posts: MetadataRoute.Sitemap = blog.posts.flatMap((post: { slug: string; redirects?: string[]; updatedTime?: number }) => {
       const urls = [];
       
       // Main post URL
       urls.push({
         url: `${baseUrl}/${post.slug}/`,
-        lastModified: post.lastModified ? new Date(post.lastModified) : new Date(),
-        changeFrequency: 'weekly',
+        lastModified: new Date(post.updatedTime ?? Date.now()),
+        changeFrequency: 'weekly' as const,
         priority: 0.8,
       });
       

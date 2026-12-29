@@ -1,15 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Message } from "@/types";
+import Image from "next/image";
 import { md } from "./md";
 
 export function PostContent({
   content,
+  author,
+  coverImage,
   title,
   description,
   createdAt
 }: {
+  author?: string;
+  coverImage?: string;
   title: string;
   content: string;
   description?: string;
@@ -64,6 +68,11 @@ export function PostContent({
           {title}
         </span>
       </div>
+      {author && <p className="mt-3 text-stone-700">By {author}</p>}
+      {coverImage && /^(?:\/(?!\/)|https?:\/\/)/.test(coverImage) && (
+        <Image src={coverImage} alt="" width={1200} height={630} unoptimized
+          className="mt-5 h-auto w-full rounded-xl" />
+      )}
       <p className="italic text-stone-600 text-lg mt-3 mb-6">
         {description}
       </p>

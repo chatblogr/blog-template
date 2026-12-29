@@ -1,65 +1,44 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PostPage } from "@/components/PostPage";
-import { ArchivedPostPage } from "@/components/ArchivedPostPage";
-import { getBlog, getPost } from "@/lib/utils";
+import { getBlog, getPost, getSettings } from "@/lib/utils";
 
-type Props = Promise<{
-  id: string;
-}>;
+type Props = { params: Promise<{ id: string }> };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Props;
-}): Promise<Metadata> {
-  const id = (await params).id;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
   const post = await getPost(id);
-  if (post.redirect) {
-    return {};
-  }
-  const title = post.title;
-  const description = post.messages?.[0]?.content || post.title;
-  const customDomain = post.customDomain;
-
-  return title
-    ? {
-        title,
-        description,
-        alternates: {
-          canonical: `${customDomain}/${id}`,
-        },
-        openGraph: {
-          title,
-          description,
-          url: `${customDomain}/${id}`,
-          type: "article",
-          images: `${customDomain}/images/facebook.png`,
-        },
-        twitter: {
-          card: "summary",
-          title,
-          description,
-          images: `${customDomain}/images/twitter.png`,
-        },
-      }
-    : {};
+  if (!post) return {};
+  const { customDomain } = await getSettings();
+  const { title, description, author, coverImage } = post;
+  const url = customDomain ? customDomain + "/" + id : undefined;
+  const image = (fallback: string) => {
+    if (coverImage?.startsWith("/")) return (customDomain || "") + coverImage;
+    return coverImage || (customDomain || "") + fallback;
+  };
+  return {
+    title, description,
+    authors: author ? [{ name: author }] : undefined,
+    alternates: { canonical: url },
+    openGraph: {
+      title, description, url, type: "article",
+      publishedTime: new Date(post.createdTime!).toISOString(),
+      modifiedTime: new Date(post.updatedTime!).toISOString(),
+      images: image("/images/facebook.png"),
+    },
+    twitter: { card: "summary", title, description, images: image("/images/twitter.png") },
+  };
 }
 
-export default async function Page({ params }: { params: Props }) {
-  const id = (await params).id;
-  const blog = await getBlog();
-  const postType = blog?.posts?.find(
-    (p: { slug: string; type?: string }) => p.slug === id
-  )?.type;
-
-  if (postType === "ar") {
-    return <ArchivedPostPage id={id} blogDescription={blog?.description} />;
-  }
-
+export default async function Page({ params }: Props) {
+  const { id } = await params;
   const post = await getPost(id);
-  if (post.redirect) {
-    redirect("/" + post.redirect);
+  if (!post) {
+    const target = (await getBlog()).posts.find(p => p.redirects?.includes(id));
+    if (target) redirect("/" + target.slug);
+    notFound();
   }
-  return <PostPage {...post} blogDescription={blog?.description} />;
+  const settings = await getSettings();
+  return <PostPage {...post} blogName={settings.blogName} blogDescription={settings.description}
+    backHref={post.type === "ar" ? "/archived" : "/"} />;
 }
