@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { BlogLink } from "@/components/BlogLink";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
@@ -24,7 +24,7 @@ export function SectionNav() {
         const active =
           link.href === "/" ? (pathname === "/" || pathname === "/recent") : pathname === link.href;
         return (
-          <Link
+          <BlogLink
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
@@ -35,7 +35,7 @@ export function SectionNav() {
             }`}
           >
             {link.label}
-          </Link>
+          </BlogLink>
         );
       })}
     </nav>
