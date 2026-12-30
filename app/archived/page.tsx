@@ -13,7 +13,7 @@ export default async function ArchivedPage() {
   const blog = await getBlog();
   const posts =
     blog?.posts?.filter(
-      (post: { type?: string }) => post.type === "ar",
+      post => post.archived,
     ) ?? [];
   return (
     <SectionPage

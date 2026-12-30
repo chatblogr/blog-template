@@ -13,7 +13,7 @@ export default async function ExplorePage() {
   const blog = await getBlog();
   const posts =
     blog?.posts?.filter(
-      (post: { type?: string }) => !post.type || post.type === "ex",
+      post => !post.archived && post.type !== "kb",
     ) ?? [];
   return (
     <SectionPage

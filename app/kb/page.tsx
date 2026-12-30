@@ -13,7 +13,7 @@ export default async function KBPage() {
   const blog = await getBlog();
   const posts =
     blog?.posts?.filter(
-      (post: { type?: string }) => post.type === "kb",
+      post => !post.archived && post.type === "kb",
     ) ?? [];
   return (
     <SectionPage

@@ -39,7 +39,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 The server reads `public/posts/<slug>.md` directly. Each file starts with
 YAML frontmatter between two lines of three dashes. Use a slug matching the
-filename, title, description, author, coverImage, type (kb, ex or ar),
+filename, title, description, author, coverImage, optional `archived: true`,
 createdTime and updatedTime (ISO 8601). The rest of the file is Markdown.
 Cover paths such as `/posts/images/example.webp` resolve under `public/`.
 The site reads the Markdown even if index.json is missing or stale.

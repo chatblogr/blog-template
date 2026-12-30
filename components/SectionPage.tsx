@@ -13,13 +13,9 @@ export function SectionPage({
   posts: BlogPost[];
   description?: string;
 }) {
-  const sorted = [...posts].sort(
-    (a, b) => (b.updatedTime ?? 0) - (a.updatedTime ?? 0),
-  );
-
   return (
     <Layout blogName={blogName} description={description}>
-      <PostIndex title={title} posts={sorted} />
+      <PostIndex title={title} posts={posts} />
     </Layout>
   );
 }
