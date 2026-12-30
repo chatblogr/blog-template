@@ -19,7 +19,7 @@ export function Layout({
       <header className="w-full border-b border-[#e6dfd2]">
         <div className="mx-auto w-full max-w-3xl px-6 pt-8 pb-4 sm:pt-10">
           <Link href="/" className="min-w-0">
-            <span className="block truncate text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">
+            <span className="block truncate text-4xl/tight font-semibold tracking-tight text-stone-950 sm:text-5xl/tight">
               {blogName}
             </span>
           </Link>
