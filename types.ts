@@ -59,7 +59,8 @@ export type BlogPost = {
   description: string;
   updatedTime?: number;
   slug: string;
-  type?: "kb" | "ex" | "ar";
+  archived?: boolean;
+  type?: "kb" | "ex";
   redirects?: string[];
 }
 

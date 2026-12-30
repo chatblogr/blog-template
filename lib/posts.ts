@@ -24,7 +24,8 @@ export function parsePost(slug: string, source: string) {
     description: typeof data.description === "string" ? data.description : "",
     author: typeof data.author === "string" ? data.author : "",
     coverImage: /^(?:\/(?!\/)|https?:\/\/)/i.test(cover) ? cover : "",
-    type: data.type === "ar" || data.type === "kb" ? data.type : "ex",
+    archived: data.archived === true || (data.archived === undefined && data.type === "ar"),
+    type: data.type === "kb" ? "kb" : "ex",
     redirects: Array.isArray(data.redirects)
       ? data.redirects.filter((id: unknown) => typeof id === "string" && validSlug.test(id)) : [],
     createdTime,

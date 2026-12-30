@@ -11,9 +11,7 @@ export function BlogPage({
   blogName: string;
   description?: string;
 }) {
-  const recentPosts = [...posts]
-    .filter((post) => post.type !== "ar")
-    .sort((a, b) => (b.updatedTime ?? 0) - (a.updatedTime ?? 0));
+  const recentPosts = posts.filter((post) => !post.archived);
 
   return (
     <Layout blogName={blogName} description={description}>

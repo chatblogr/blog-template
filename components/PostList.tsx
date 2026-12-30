@@ -36,7 +36,7 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
   return (
     <ol>
       {posts.map((post) => {
-        const date = toDate(post.updatedTime);
+        const date = toDate(post.createdTime);
         const summary = excerpt(post.description);
         return (
           <li key={post.slug} className="border-b border-[#e6dfd2]">
@@ -57,7 +57,7 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
                     dateTime={date.toISOString()}
                     className="text-sm font-medium uppercase tracking-[0.16em] text-stone-400"
                   >
-                    {formatDate(post.updatedTime)}
+                    {formatDate(post.createdTime)}
                   </time>
                 )}
                 <h2 className="mt-2 text-xl font-semibold tracking-tight text-stone-950 transition-colors group-hover:text-indigo-700 sm:text-3xl">

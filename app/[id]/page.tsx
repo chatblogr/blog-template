@@ -43,5 +43,5 @@ export default async function Page({ params }: Props) {
   }
   const settings = await getSettings();
   return <PostPage {...post} blogName={settings.blogName} blogDescription={settings.description}
-    backHref={post.type === "ar" ? "/archived" : "/"} />;
+    backHref={post.archived ? "/archived" : "/"} />;
 }

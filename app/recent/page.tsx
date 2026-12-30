@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getBlog } from "@/lib/utils";
 import { SectionPage } from "@/components/SectionPage";
-import { BlogPost } from "@/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const blog = await getBlog();
@@ -12,11 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RecentPage() {
   const blog = await getBlog();
-  const posts = [...(blog?.posts ?? [])]
-    .filter((post: BlogPost) => post.type !== "ar")
-    .sort(
-      (a: BlogPost, b: BlogPost) => (b.updatedTime ?? 0) - (a.updatedTime ?? 0),
-    );
+  const posts = blog.posts.filter((post) => !post.archived);
   return (
     <SectionPage
       blogName={blog?.blogName ?? ""}
