@@ -1,3 +1,4 @@
+import { blogUrl } from "@/lib/blog-path";
 import type { Metadata } from "next";
 import { BlogPage } from "@/components/BlogPage";
 import { getBlog } from "@/lib/utils";
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     
     const title = blog.blogName;
     const description = blog.description;
-    const customDomain = blog.customDomain;
+    const customDomain = blogUrl(blog.customDomain);
 
     return title
       ? {

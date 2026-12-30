@@ -20,6 +20,29 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Hosting under /blog
+
+Set these environment variables in the blog’s Vercel project before building
+(or in .env.local for development):
+
+```dotenv
+NEXT_PUBLIC_BASE_PATH=/blog
+BLOG_ORIGIN=https://site.com
+```
+
+The path is compiled into the app. Redeploy after changing it. Leave it unset
+for root hosting. BLOG_ORIGIN is optional and overrides the configured domain
+for canonical, social and sitemap URLs. Use the public origin without a path.
+
+On the main site, proxy /blog/ and its descendants to the same paths on the
+blog deployment, including /blog/_next/, /blog/api/ and images. Preserve the
+prefix and query string. Send /blog to /blog/ to match trailing-slash routing.
+For local testing open http://localhost:3000/blog/.
+
+Markdown links and images starting with / are blog-relative. Use absolute URLs
+to link outside the blog. The main site's robots.txt can advertise the sitemap
+at https://site.com/blog/sitemap.xml.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

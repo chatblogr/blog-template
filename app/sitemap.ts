@@ -1,3 +1,4 @@
+import { blogUrl } from "@/lib/blog-path";
 import { MetadataRoute } from 'next';
 import { getBlog } from '@/lib/utils';
 
@@ -7,12 +8,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const blog = await getBlog();
     
-    if (!blog || !blog.customDomain || !blog.posts) {
+    const baseUrl = blogUrl(blog.customDomain);
+    if (!baseUrl || !blog.posts) {
       console.warn('Blog data not available for sitemap generation');
       return [];
     }
     
-    const baseUrl = blog.customDomain;
     
     // Get all unique URLs (including redirects)
     const posts: MetadataRoute.Sitemap = blog.posts.flatMap((post: { slug: string; redirects?: string[]; updatedTime?: number }) => {

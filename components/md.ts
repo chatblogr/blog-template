@@ -1,3 +1,4 @@
+import { blogPath } from "@/lib/blog-path";
 import markdownit from "markdown-it";
 import hljs from 'highlight.js'
 
@@ -13,6 +14,9 @@ export const md = markdownit({
     return ""; // use external default escaping
   },
 });
+
+const normalizeLink = md.normalizeLink;
+md.normalizeLink = (url) => blogPath(normalizeLink(url));
 
 // Custom renderer to wrap tables in a table-wrapper div
 const defaultRender = md.renderer.rules.table_open || function(tokens, idx, options, env, self) {
