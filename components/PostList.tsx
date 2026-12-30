@@ -1,3 +1,4 @@
+import { blogPath } from "@/lib/blog-path";
 import Image from "next/image";
 import { FileText } from "lucide-react";
 import Link from "next/link";
@@ -46,7 +47,7 @@ export function PostList({ posts }: { posts: BlogPost[] }) {
                 className="relative mt-1 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#efe6d8] text-stone-400 sm:h-32 sm:w-44"
               >
                 {post.coverImage ? (
-                  <Image src={post.coverImage} alt="" fill unoptimized className="object-cover" />
+                  <Image src={blogPath(post.coverImage)} alt="" fill unoptimized className="object-cover" />
                 ) : (
                   <FileText className="size-7 sm:size-10" strokeWidth={1.25} />
                 )}

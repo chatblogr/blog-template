@@ -1,3 +1,4 @@
+import { blogPath } from "@/lib/blog-path";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import { Theme } from "@radix-ui/themes";
@@ -51,21 +52,21 @@ export default async function RootLayout({
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/images/apple-touch-icon.png"
+          href={blogPath("/images/apple-touch-icon.png")}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/images/favicon-32x32.png"
+          href={blogPath("/images/favicon-32x32.png")}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/images/favicon-16x16.png"
+          href={blogPath("/images/favicon-16x16.png")}
         />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="manifest" href={blogPath("/site.webmanifest")} />
       </head>
       <body className={`${inter.variable} antialiased`}>
         <RecaptchaScript />

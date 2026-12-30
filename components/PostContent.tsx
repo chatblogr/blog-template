@@ -1,5 +1,6 @@
 "use client";
 
+import { blogPath } from "@/lib/blog-path";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { md } from "./md";
@@ -70,7 +71,7 @@ export function PostContent({
       </div>
       {author && <p className="mt-3 text-stone-700">By {author}</p>}
       {coverImage && /^(?:\/(?!\/)|https?:\/\/)/.test(coverImage) && (
-        <Image src={coverImage} alt="" width={1200} height={630} unoptimized
+        <Image src={blogPath(coverImage)} alt="" width={1200} height={630} unoptimized
           className="mt-5 h-auto w-full rounded-xl" />
       )}
       <p className="italic text-stone-600 text-lg mt-3 mb-6">

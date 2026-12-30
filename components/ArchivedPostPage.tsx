@@ -1,5 +1,6 @@
 "use client";
 
+import { blogPath } from "@/lib/blog-path";
 import { useEffect, useState } from "react";
 import { PostPage } from "@/components/PostPage";
 
@@ -20,7 +21,7 @@ export function ArchivedPostPage({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`/api/posts/${id}`)
+    fetch(blogPath(`/api/posts/${id}`))
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch post");
         return res.json();

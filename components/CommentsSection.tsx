@@ -1,5 +1,6 @@
 "use client";
 
+import { blogPath } from "@/lib/blog-path";
 import { useState, useEffect, useRef } from "react";
 import { Comment } from "@/types";
 import { md } from "./md";
@@ -197,7 +198,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
   const fetchComments = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`/api/posts/${postId}/comments`);
+      const response = await fetch(blogPath(`/api/posts/${postId}/comments`));
       
       if (response.status === 429) {
         setError('Rate limit exceeded. Please try again later.');
@@ -256,7 +257,7 @@ export function CommentsSection({ postId }: CommentsSectionProps) {
   const submitComment = async (token: string) => {
 
     try {
-      const response = await fetch(`/api/posts/${postId}/comments`, {
+      const response = await fetch(blogPath(`/api/posts/${postId}/comments`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
